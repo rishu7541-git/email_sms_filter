@@ -5,6 +5,21 @@ from nltk.corpus import stopwords
 import nltk
 from nltk.stem.porter import PorterStemmer
 ps = PorterStemmer()
+import streamlit as st
+import pickle
+import string
+
+
+# FIXED NLTK
+try:
+    nltk.data.find('tokenizers/punkt')
+except:
+    nltk.download('punkt')
+
+try:
+    nltk.data.find('corpora/stopwords')
+except:
+    nltk.download('stopwords')
 
 
 def transform_text(text):
